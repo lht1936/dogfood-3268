@@ -1,0 +1,65 @@
+<view class="container">
+  <view class="search-header">
+    <view class="search-box">
+      <text class="search-icon">🔍</text>
+      <text class="search-keyword">{{keyword}}</text>
+    </view>
+    <view class="result-count" wx:if="{{count > 0}}">
+      找到 {{count}} 条相关内容
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-container">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">正在搜索小红书...</text>
+    <text class="loading-tip">由于需要模拟浏览器操作，请耐心等待</text>
+  </view>
+
+  <view wx:elif="{{error}}" class="error-container">
+    <text class="error-icon">😔</text>
+    <text class="error-text">{{errorMsg}}</text>
+    <button class="retry-btn" bindtap="onRetry">重新搜索</button>
+  </view>
+
+  <view wx:elif="{{posts.length === 0}}" class="empty-container">
+    <text class="empty-icon">🔍</text>
+    <text class="empty-text">暂无相关内容</text>
+  </view>
+
+  <scroll-view wx:else class="post-list" scroll-y>
+    <view class="post-grid">
+      <view 
+        wx:for="{{posts}}" 
+        wx:key="index" 
+        class="post-item"
+        data-item="{{item}}"
+        bindtap="onItemTap"
+      >
+        <view class="post-image">
+          <image 
+            wx:if="{{item.image_url}}" 
+            src="{{item.image_url}}" 
+            mode="aspectFill"
+            lazy-load
+          ></image>
+          <view wx:else class="placeholder-image">
+            <text class="placeholder-icon">📷</text>
+          </view>
+        </view>
+        <view class="post-content">
+          <text class="post-title">{{item.title}}</text>
+          <view class="post-footer">
+            <view class="author-info">
+              <text class="author-avatar">👤</text>
+              <text class="author-name">{{item.author || '用户'}}</text>
+            </view>
+            <view class="likes-info">
+              <text class="likes-icon">❤️</text>
+              <text class="likes-count">{{item.likes || '0'}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

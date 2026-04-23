@@ -1,0 +1,37 @@
+<view class="container">
+  <view class="header">
+    <text class="header-title">微博热搜</text>
+    <text class="header-time">{{headerTime}}</text>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-container">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <view wx:elif="{{error}}" class="error-container">
+    <text class="error-icon">⚠️</text>
+    <text class="error-text">{{errorMsg}}</text>
+    <button class="retry-btn" bindtap="onRetry">重试</button>
+  </view>
+
+  <view wx:else class="hot-list">
+    <view 
+      wx:for="{{hotList}}" 
+      wx:key="rank" 
+      class="hot-item"
+      data-item="{{item}}"
+      bindtap="onItemTap"
+    >
+      <view class="rank {{item.rankClass}}">{{item.rank}}</view>
+      <view class="content">
+        <view class="title">{{item.title}}</view>
+        <view class="info">
+          <text class="hot-num">{{item.hot_num}}</text>
+          <text class="search-icon">🔍</text>
+        </view>
+      </view>
+      <view class="arrow">›</view>
+    </view>
+  </view>
+</view>
